@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Awl Creel Checkout — Licensing & Payments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles/styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <header class="site-header">
+      <div class="logo">AC</div>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#catalog">Catalog</a>
+        <a href="../index.html#licensing">Licensing</a>
+        <a href="../index.html#platform">Platform</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <button class="cta ghost">Request access</button>
+    </header>
+
+    <main>
+      <section class="hero page-hero">
+        <div class="hero-text">
+          <p class="eyebrow">Checkout & payment flow</p>
+          <h1>Simple licensing purchases with clear terms.</h1>
+          <p class="lead">
+            The checkout experience pairs license selection with a calm, secure
+            payment flow built for digital assets.
+          </p>
+          <div class="hero-actions">
+            <button class="cta">View checkout</button>
+            <button class="cta outline">License terms</button>
+          </div>
+          <div class="meta">
+            <span>Standard, Extended, Commercial</span>
+            <span>Secure payments</span>
+            <span>Instant receipt</span>
+          </div>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <div class="card-header">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-amber"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <div class="card-body">
+            <div class="metric">
+              <p class="metric-label">Average checkout</p>
+              <p class="metric-value">2:10</p>
+              <p class="metric-note">Minutes to complete</p>
+            </div>
+            <div class="timeline">
+              <div class="bar" style="--h: 45%"></div>
+              <div class="bar" style="--h: 63%"></div>
+              <div class="bar" style="--h: 87%"></div>
+              <div class="bar" style="--h: 70%"></div>
+              <div class="bar" style="--h: 52%"></div>
+            </div>
+            <div class="signal">
+              <div class="signal-line"></div>
+              <div class="signal-line"></div>
+              <div class="signal-line"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="section-title">
+          <h2>License tiers that fit the use case.</h2>
+          <p>
+            Pricing and terms stay transparent so customers choose confidently.
+          </p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Standard</h3>
+            <p class="price">$35</p>
+            <p class="price-note">Personal or small-batch use.</p>
+            <p>Includes digital download and attribution guidance.</p>
+            <button class="cta" data-license="standard">Buy Standard</button>
+          </article>
+          <article class="price-card">
+            <h3>Extended</h3>
+            <p class="price">$85</p>
+            <p class="price-note">Boutique or studio projects.</p>
+            <p>Expanded usage rights with limited commercial runs.</p>
+            <button class="cta" data-license="extended">Buy Extended</button>
+          </article>
+          <article class="price-card">
+            <h3>Commercial</h3>
+            <p class="price">$150</p>
+            <p class="price-note">Large-scale licensing.</p>
+            <p>Full commercial usage with priority support.</p>
+            <button class="cta" data-license="commercial">Buy Commercial</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="platform">
+        <div class="section-title">
+          <h2>Designed to move customers to purchase.</h2>
+          <p>
+            A focused flow that supports add-to-cart, license selection, and
+            secure payment.
+          </p>
+        </div>
+        <div class="step-grid">
+          <div class="step">
+            <span>01</span>
+            <h3>Select license</h3>
+            <p>Customers choose a tier aligned to their usage.</p>
+          </div>
+          <div class="step">
+            <span>02</span>
+            <h3>Review cart</h3>
+            <p>Clear order summary with pattern previews.</p>
+          </div>
+          <div class="step">
+            <span>03</span>
+            <h3>Secure payment</h3>
+            <p>Stripe or PayPal integration for trusted checkout.</p>
+          </div>
+          <div class="step">
+            <span>04</span>
+            <h3>Confirmation</h3>
+            <p>Instant receipt with license documentation.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Awl Creel</span>
+      <span>Checkout experience · 2026</span>
+    </footer>
+
+    <script>
+      const buttons = document.querySelectorAll("[data-license]");
+
+      const startCheckout = async (license) => {
+        try {
+          const response = await fetch("/create-checkout-session", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ license })
+          });
+
+          if (!response.ok) {
+            throw new Error("Checkout failed.");
+          }
+
+          const data = await response.json();
+          if (data.url) {
+            window.location.href = data.url;
+          }
+        } catch (error) {
+          alert("Unable to start checkout. Please try again.");
+        }
+      };
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          startCheckout(button.dataset.license);
+        });
+      });
+    </script>
+  </body>
+</html>
